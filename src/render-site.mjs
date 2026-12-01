@@ -101,6 +101,23 @@ function sectionHeader(eyebrow, title, body) {
           </div>`;
 }
 
+// Apple supplies no Esperanto or Lojban badge; retain the official English artwork.
+export function appStoreCallout(locale, t, placement) {
+  const badgeLocale = ["eo", "jbo"].includes(locale.code) ? "en" : locale.code;
+  const heading = placement === "hero" ? "h2" : "h3";
+  return `<aside class="app-store-callout app-store-${placement}" aria-labelledby="app-store-${placement}-title">
+          <img class="app-store-icon" src="/assets/app-store/qwertycoin-wallet.jpg" alt="" width="64" height="64"${placement === "downloads" ? ' loading="lazy"' : ""}>
+          <div class="app-store-copy">
+            <${heading} id="app-store-${placement}-title">${text(t.title)}</${heading}>
+            <p>${text(t.body)}</p>${placement === "downloads" ? `
+            <small>${text(t.compatibility)}</small>` : ""}
+          </div>
+          <a class="app-store-link" href="${text(network.appStoreUrl)}" target="_blank" rel="noopener noreferrer">
+            <img src="/assets/app-store/download-${badgeLocale}.svg" alt="${text(t.badgeAlt)}" height="48">
+          </a>
+        </aside>${placement === "downloads" ? `<p class="app-store-credit"><small>${text(t.legal)}</small></p>` : ""}`;
+}
+
 function metricCard(metric, valueKey, loadingLabel) {
   return `<div class="pulse-stat metric-help">
                   <span>${text(metric.shortLabel || metric.label)}</span>
@@ -390,6 +407,7 @@ export function renderPage(localeCode, assets = defaultAssets) {
     <main id="main-content">
       <span class="anchor-alias" id="home"></span>
       <section class="hero classic-hero">
+        <div class="app-store-announcement">${appStoreCallout(locale, t.mobileWallet, "hero")}</div>
         <div class="hero-inner hero-grid">
           <div class="hero-copy">
             <p class="hero-label"><span class="live-dot" aria-hidden="true"></span>${text(t.hero.pulseLabel)}</p>
@@ -544,6 +562,7 @@ ${t.specs.originNote ? `          <p class="spec-origin-note">${text(t.specs.ori
 
       <section class="section alt releases-section" id="releases"><span class="anchor-alias" id="wallet"></span><div class="section-inner">
         ${sectionHeader(t.releases.eyebrow, t.releases.title, t.releases.body)}
+        ${appStoreCallout(locale, t.mobileWallet, "downloads")}
         <div class="release-grid">
           ${t.releases.cards.map(releaseCard).join("\n")}
         </div>

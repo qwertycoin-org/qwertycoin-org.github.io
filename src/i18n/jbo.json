@@ -913,5 +913,12 @@
     "heading": "lo papri na se facki",
     "body": "ti na la'o gy. Qwertycoin .gy. papri .i ko pilno lo cabna ralju papri gi'a ko cuxna lo drata bangu",
     "home": "ko pilno lo ralju papri"
+  },
+  "mobileWallet": {
+    "title": "ca zvati la .App Store.",
+    "body": "lo Qwertycoin jdini sorcu cu se pilno fi lo iPhone .a lo iPad",
+    "badgeAlt": "ko kibycpa fi la .App Store.",
+    "compatibility": "lo iOS 17 .a lo iPadOS 17 .a lo cnino zmadu cu sarcu",
+    "legal": "la .Apple. joi lo la .Apple. sinxa joi la .iPhone. joi la .iPad. cu selpoimarde fi la .Apple Inc. .i la .App Store. cu selpoimarde lo selfu fi la .Apple Inc."
   }
 }

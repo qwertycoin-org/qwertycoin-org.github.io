@@ -913,5 +913,12 @@
     "heading": "Страница не найдена.",
     "body": "Эта страница Qwertycoin не существует. Откройте текущий обзор или переключите язык.",
     "home": "Открытый дом"
+  },
+  "mobileWallet": {
+    "title": "Теперь в App Store",
+    "body": "Кошелёк Qwertycoin для iPhone и iPad.",
+    "badgeAlt": "Загрузить в App Store",
+    "compatibility": "Требуется iOS 17, iPadOS 17 или новее.",
+    "legal": "Apple, логотип Apple, iPhone и iPad являются товарными знаками Apple Inc. App Store является знаком обслуживания Apple Inc."
   }
 }

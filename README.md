@@ -21,6 +21,8 @@ Both `/whitepaper` and `/whitepaper/` permanently redirect to the current whitep
 
 Both `/out/discord` and `/out/discord/` temporarily redirect (HTTP 302) to the current Discord invite. Update the destination in `_redirects` if the invite changes. A permanent 301 would risk browsers retaining an obsolete invite. Wallet download links are not routed through `/out/` yet.
 
+The native iPhone and iPad wallet is available on the [App Store](https://apps.apple.com/app/qwertycoin/id6821097574). Its announcement appears above the homepage hero and in the wallet/download sections, including `/releases`. Artwork is served locally; see [asset provenance](assets/app-store/README.md).
+
 The non-custodial browser wallet is a separate application at [wallet.qwertycoin.org](https://wallet.qwertycoin.org/).
 
 ## Stable download links for external posts

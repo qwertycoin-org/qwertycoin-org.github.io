@@ -336,6 +336,85 @@ img { max-width: 100%; }
   content: none;
 }
 
+.app-store-announcement {
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 1.5rem clamp(1rem, 3vw, 2.5rem) 0;
+}
+
+.app-store-callout {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 1.25rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 12px;
+  background: var(--color-accent);
+  color: var(--color-ink);
+}
+
+.app-store-icon {
+  flex: 0 0 64px;
+  border-radius: 14px;
+}
+
+.app-store-copy {
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.app-store-copy h2,
+.app-store-copy h3 {
+  font-size: clamp(1.15rem, 2vw, 1.5rem);
+  line-height: 1.15;
+  text-transform: none;
+  text-wrap: initial;
+}
+
+.app-store-copy p {
+  margin: 0.4rem 0 0;
+  line-height: 1.45;
+}
+
+.app-store-copy small {
+  display: block;
+  margin-top: 0.5rem;
+}
+
+.app-store-link {
+  display: inline-flex;
+  flex: 0 0 auto;
+  padding: 12px;
+}
+
+.app-store-link img {
+  display: block;
+  width: auto;
+  height: 48px;
+}
+
+.app-store-link:focus-visible {
+  outline: 3px solid var(--color-ink);
+  outline-offset: 3px;
+}
+
+.app-store-credit {
+  margin: -0.75rem 0 1.5rem;
+  color: var(--color-day-muted);
+  line-height: 1.5;
+}
+
+.app-store-downloads {
+  margin-bottom: 1.5rem;
+  background: var(--color-surface);
+}
+
+@media (max-width: 480px) {
+  .app-store-copy { flex-basis: calc(100% - 80px); }
+  .app-store-link { margin: 0 auto; }
+}
+
 .hero-inner,
 .section-inner {
   max-width: var(--container);

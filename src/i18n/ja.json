@@ -913,5 +913,12 @@
     "heading": "ページが見つかりません。",
     "body": "このQwertycoinのページは存在しません。現在の概要を開くか、言語を切り替えます。",
     "home": "オープンホーム"
+  },
+  "mobileWallet": {
+    "title": "App Store で配信開始",
+    "body": "iPhone と iPad 向けの Qwertycoin ウォレット。",
+    "badgeAlt": "App Store からダウンロード",
+    "compatibility": "iOS 17、iPadOS 17 以降が必要です。",
+    "legal": "Apple、Apple ロゴ、iPhone、iPad は Apple Inc. の商標です。App Store は Apple Inc. のサービスマークです。"
   }
 }

@@ -913,5 +913,12 @@
     "heading": "Paĝo ne trovita.",
     "body": "Ĉi tiu paĝo de Qwertycoin ne ekzistas. Malfermu la nunan superrigardon aŭ ŝanĝu lingvon.",
     "home": "Malfermu hejmen"
+  },
+  "mobileWallet": {
+    "title": "Nun en la App Store",
+    "body": "La monujo Qwertycoin por iPhone kaj iPad.",
+    "badgeAlt": "Elŝutu el la App Store",
+    "compatibility": "Necesas iOS 17 aŭ iPadOS 17 aŭ pli nova versio.",
+    "legal": "Apple, la emblemo de Apple, iPhone kaj iPad estas varmarkoj de Apple Inc. App Store estas servomarko de Apple Inc."
   }
 }

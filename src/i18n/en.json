@@ -913,5 +913,12 @@
     "heading": "Page not found.",
     "body": "This Qwertycoin page does not exist. Open the current overview or switch language.",
     "home": "Open home"
+  },
+  "mobileWallet": {
+    "title": "Now on the App Store",
+    "body": "Qwertycoin Wallet for iPhone and iPad.",
+    "badgeAlt": "Download on the App Store",
+    "compatibility": "Requires iOS 17 or iPadOS 17 or later.",
+    "legal": "Apple, the Apple logo, iPhone and iPad are trademarks of Apple Inc. App Store is a service mark of Apple Inc."
   }
 }
