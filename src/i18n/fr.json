@@ -913,5 +913,12 @@
     "heading": "Page introuvable.",
     "body": "Cette page Qwertycoin n'existe pas. Ouvrez l'aperçu actuel ou changez de langue.",
     "home": "Maison ouverte"
+  },
+  "mobileWallet": {
+    "title": "Disponible sur l’App Store",
+    "body": "Le portefeuille Qwertycoin pour iPhone et iPad.",
+    "badgeAlt": "Télécharger dans l’App Store",
+    "compatibility": "Nécessite iOS 17 ou iPadOS 17 ou une version ultérieure.",
+    "legal": "Apple, le logo Apple, iPhone et iPad sont des marques d’Apple Inc. App Store est une marque de service d’Apple Inc."
   }
 }

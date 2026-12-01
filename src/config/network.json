@@ -27,5 +27,6 @@
     "serviceRewardBps": 1000,
     "admissionLeadingZeroBits": 18,
     "protocolVersion": 2
-  }
+  },
+  "appStoreUrl": "https://apps.apple.com/app/qwertycoin/id6821097574"
 }

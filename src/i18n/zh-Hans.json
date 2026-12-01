@@ -913,5 +913,12 @@
     "heading": "找不到页面。",
     "body": "该Qwertycoin页面不存在。打开当前概述或切换语言。",
     "home": "打开首页"
+  },
+  "mobileWallet": {
+    "title": "现已上架 App Store",
+    "body": "适用于 iPhone 和 iPad 的 Qwertycoin 钱包。",
+    "badgeAlt": "在 App Store 下载",
+    "compatibility": "需要 iOS 17、iPadOS 17 或更高版本。",
+    "legal": "Apple、Apple 标志、iPhone 和 iPad 是 Apple Inc. 的商标。App Store 是 Apple Inc. 的服务商标。"
   }
 }

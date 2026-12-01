@@ -913,5 +913,12 @@
     "heading": "Página no encontrada.",
     "body": "Esta página de Qwertycoin no existe. Abra la descripción general actual o cambie de idioma.",
     "home": "casa abierta"
+  },
+  "mobileWallet": {
+    "title": "Ya disponible en el App Store",
+    "body": "La cartera Qwertycoin para iPhone y iPad.",
+    "badgeAlt": "Descargar en el App Store",
+    "compatibility": "Requiere iOS 17 o iPadOS 17 o posterior.",
+    "legal": "Apple, el logotipo de Apple, iPhone y iPad son marcas comerciales de Apple Inc. App Store es una marca de servicio de Apple Inc."
   }
 }

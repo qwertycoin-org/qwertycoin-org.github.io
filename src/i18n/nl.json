@@ -913,5 +913,12 @@
     "heading": "Pagina niet gevonden.",
     "body": "Deze Qwertycoin-pagina bestaat niet. Open het huidige overzicht of verander van taal.",
     "home": "Open huis"
+  },
+  "mobileWallet": {
+    "title": "Nu in de App Store",
+    "body": "De Qwertycoin-wallet voor iPhone en iPad.",
+    "badgeAlt": "Download in de App Store",
+    "compatibility": "Vereist iOS 17 of iPadOS 17 of nieuwer.",
+    "legal": "Apple, het Apple-logo, iPhone en iPad zijn handelsmerken van Apple Inc. App Store is een dienstmerk van Apple Inc."
   }
 }

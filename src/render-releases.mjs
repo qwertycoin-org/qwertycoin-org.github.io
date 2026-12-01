@@ -1,3 +1,6 @@
+import { appStoreCallout } from "./render-site.mjs";
+import en from "./i18n/en.json" with { type: "json" };
+
 // Download destinations and displayed versions come from the reviewed /get rules.
 const copy = {
   en: {
@@ -130,6 +133,7 @@ export function renderReleases(assets, products) {
       <nav class="release-jumps" aria-label="${html(t.eyebrow)}"><a class="button primary" href="#gui">${html(t.gui)}</a><a class="button secondary" href="#cli">${html(t.cli)}</a><a class="button secondary" href="#docker">${html(t.docker)}</a></nav>
       <p class="release-web-wallet">${html(t.webWalletIntro)} <a href="https://wallet.qwertycoin.org/" target="_blank" rel="noopener noreferrer">${html(t.webWallet)}</a> · ${html(t.webWalletText)}</p>
     </section>
+    ${appStoreCallout({ code: "en" }, en.mobileWallet, "downloads")}
     ${productSection("gui")}
     ${productSection("cli")}
     <section class="release-section" id="docker" aria-labelledby="docker-title">
