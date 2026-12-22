@@ -14,7 +14,7 @@
     "about": "Überblick",
     "epose": "EPoSE",
     "mining": "Mining",
-    "getQwc": "QWC kaufen",
+    "getQwc": "QWC erhalten",
     "releases": "Releases",
     "wallet": "Wallet",
     "network": "Netzwerk",
@@ -27,7 +27,7 @@
     "title": "Privat bezahlen. Offen vernetzt.",
     "lead": "Qwertycoin (QWC) verbindet vertrauliche digitale Zahlungen mit offenem RandomX-Mining und Belohnungen für nachgewiesene Netzwerkdienste.",
     "kicker": "Nutze die Web Wallet, sieh dir die Blockchain an oder entwickle Qwertycoin auf GitHub mit.",
-    "getQwc": "QWC kaufen",
+    "getQwc": "QWC erhalten",
     "github": "Auf GitHub mitarbeiten",
     "wallet": "Web Wallet öffnen",
     "mining": "Einstieg wählen",
@@ -46,9 +46,9 @@
       "help": "Service Nodes mit gültiger Registrierung."
     },
     "qualified": {
-      "label": "Qualifizierte Service Nodes",
-      "shortLabel": "Qualifiziert",
-      "help": "Service Nodes, die im maßgeblichen Zeitraum für Belohnungen zugelassen sind."
+      "label": "Laufende Qualifikation",
+      "shortLabel": "Laufende Qualifikation",
+      "help": "Qualifikation der laufenden Epoche. Dieser Wert kann bei null beginnen; er ist nicht die finalisierte Reward-Menge."
     },
     "epoch": {
       "label": "EPoSE-Epoche",
@@ -69,8 +69,18 @@
     "unknown": "Unbekannt",
     "synchronized": "synchronisiert",
     "syncPending": "Synchronisierung läuft",
-    "ratio": "{qualified} / {registered} qualifiziert",
-    "noScript": "Für den Live-Status ist JavaScript erforderlich. Aktuelle Netzwerkdaten findest du auch im Explorer."
+    "ratio": "Laufende Epoche: {qualified} / {registered} qualifiziert",
+    "noScript": "Für den Live-Status ist JavaScript erforderlich. Aktuelle Netzwerkdaten findest du auch im Explorer.",
+    "rewardQualified": {
+      "label": "Für Rewards qualifiziert",
+      "help": "Service Nodes mit finalisierter Qualifikation aus der Reward-Quellepoche."
+    },
+    "rewardPeriod": "Quellepoche {source} → Auszahlungsepoche {payout}",
+    "mintedSupply": {
+      "label": "Emittierte QWC",
+      "help": "Von 184,47 Mio. QWC Basisemission. Danach läuft die Daueremission weiter; dies ist keine feste Obergrenze."
+    },
+    "supplyShare": "{percent}% der Basisemission"
   },
   "system": {
     "securityLabel": "Mining",
@@ -468,13 +478,17 @@
   },
   "exchanges": {
     "eyebrow": "BÖRSEN",
-    "title": "QWC kaufen.",
-    "body": "Hier kannst du Qwertycoin über eine gelistete Börse beziehen.",
+    "title": "QWC erhalten.",
+    "body": "QWC ist offen für Börsenlistings. Derzeit gibt es keine aktiven Börsenlistings.",
     "listed": "GELISTET",
     "pairLabel": "HANDELSPAAR",
     "trade": "QWC handeln",
     "external": "Externe Börse",
-    "linkLabel": "QWC auf Neoxa Exchange handeln, öffnet einen neuen Tab"
+    "linkLabel": "QWC handeln, öffnet einen neuen Tab",
+    "invitation": "Qwertycoin listen",
+    "integration": "Börsen können QWC jederzeit integrieren. Unsere Anleitungen erklären Wallet-Einrichtung, Kundeneinzahlungen und Auszahlungen.",
+    "guide": "Integrationsanleitung für Börsen",
+    "setup": "Wallet-RPC einrichten"
   },
   "wallet": {
     "eyebrow": "Wallet",

@@ -11,7 +11,7 @@ This repository contains the Qwertycoin v2 relaunch site and preserves the relev
 - No wallet key handling on the main domain
 - No third-party JavaScript, external stylesheets, or externally hosted fonts
 
-The community section links to [Discord](https://qwertycoin.org/out/discord) and the [2026 Bitcointalk discussion](https://bitcointalk.org/index.php?topic=5594105), alongside GitHub, X and the official explorer. Below it, four independent third-party resources appear in this order: the current-network [Blockspot.io profile](https://blockspot.io/coin/qwertycoin-qwc/), the [MiningPoolStats QWC directory](https://miningpoolstats.stream/qwertycoin), the [Coinranking QWC profile](https://coinranking.com/coin/1QwUFzI4O2xu_+qwertycoin-qwc), and the [CoinMarketCap QWC profile](https://coinmarketcap.com/currencies/qwertycoin/) as the final card. The separate Trade QWC section links directly to the Neoxa QWC/USDT market. A directory or price profile is not an exchange listing or a partnership.
+The community section links to [Discord](https://qwertycoin.org/out/discord) and the [2026 Bitcointalk discussion](https://bitcointalk.org/index.php?topic=5594105), alongside GitHub, X and the official explorer. Below it, four independent third-party resources appear in this order: the current-network [Blockspot.io profile](https://blockspot.io/coin/qwertycoin-qwc/), the [MiningPoolStats QWC directory](https://miningpoolstats.stream/qwertycoin), the [Coinranking QWC profile](https://coinranking.com/coin/1QwUFzI4O2xu_+qwertycoin-qwc), and the [CoinMarketCap QWC profile](https://coinmarketcap.com/currencies/qwertycoin/) as the final card. The Get QWC section currently has no active exchange listings and invites operators to integrate QWC using the official wallet-RPC setup and integration guides. Keep `src/config/exchanges.json` empty until a current listing is verified. A directory or price profile is not an exchange listing or a partnership.
 
 Coinranking describes the 2026 relaunch but still shows legacy-chain supply and no current markets. CoinMarketCap also shows old-chain supply. Both cards explicitly label their figures as legacy data rather than current-network market data. Live Coin Watch still describes CryptoNight and an old trading date and remains excluded pending correction. Use the official explorer for current-chain data. Other P2/P3, historical, and unconfirmed entries from the 29 October 2026 editorial inventory remain unpublished.
 
@@ -168,3 +168,30 @@ Keep changes focused and reviewable. Run `npm test` before opening a pull reques
 update every registered locale when changing user-facing content, and avoid
 introducing remote scripts, trackers, wallet logic, secrets, or private
 infrastructure values.
+
+## Live network metrics
+
+The headline strip shows chain height, registered Service Nodes, **reward-qualified
+nodes**, and minted QWC. Current-epoch qualification and epoch number remain in the
+Network section and are explicitly labeled as ongoing qualification.
+
+- `/api/v1/epose/rewards` supplies the finalized source-epoch count, not the current
+  epoch's accumulating `qualified_count`. The source and payout epochs are visible.
+  The rewards and EPoSe info responses must share the same height and tip hash;
+  mismatched snapshots display unavailable, never an old value or invented minimum.
+- Reward `availability: unsupported` refers to payee-preview support, not to the
+  finalized qualification count. A valid zero remains zero. Source membership may
+  exceed today's registered count; no misleading ratio combines these sets.
+- `/api/v1/overview` supplies `minted_supply_atomic` (actual coinbase minus fees).
+  Its complete/current, genesis and chain-anchor validation is unchanged. The amount
+  is compact and locale-formatted; the percentage uses exact integer arithmetic
+  against `18446744073709551` atomic units (184,467,440.73709551 QWC).
+  This is the base-emission reference, **not a hard cap**: tail emission continues.
+- Individual unavailable metrics show a dash and the overall strip reports partial
+  data. Failed subsequent loads clear previous values. No API, Core, consensus,
+  payout policy or third-party dependency is changed.
+
+Regression coverage includes a new epoch with zero current qualification but a
+nonzero finalized reward set, legitimate zero rewards, next-block epoch rollover,
+conflicting snapshot hashes, partial failures, stale supply and amounts above the
+JavaScript safe-integer range. `npm test` also validates all twelve locales.

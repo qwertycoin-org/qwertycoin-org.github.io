@@ -148,6 +148,49 @@ function getEposeData(payload) {
   return epose;
 }
 
+function getRewardData(payload, epose) {
+  const rewards = payload?.data;
+  const epochLength = Number(config.epochLengthBlocks);
+  if (payload?.status !== "success" || !epose || !rewards
+      || rewards.protocol_version !== epose.protocol_version
+      || rewards.snapshot_consistency !== "anchored"
+      || rewards.snapshot_block_count !== epose.snapshot_block_count
+      || rewards.snapshot_tip_height !== epose.snapshot_tip_height
+      || rewards.snapshot_tip_hash !== epose.snapshot_tip_hash
+      || rewards.height !== rewards.snapshot_block_count
+      || !isValidBlockHeight(rewards.qualified_count)
+      || !isValidBlockHeight(rewards.epoch)
+      || rewards.epoch !== Math.max(0, Math.floor(rewards.height / epochLength) - 1)) {
+    throw new Error("Unverified reward-source snapshot");
+  }
+  // availability/preview_available describe payee preview support, not the
+  // finalized qualification count. Source membership can exceed today's registry.
+  return rewards;
+}
+
+function getSupplyDisplay(overview) {
+  const atomic = overview.supply.minted_supply_atomic;
+  const baseline = config.emissionBaselineAtomic;
+  if (typeof atomic !== "string" || !/^(0|[1-9][0-9]{0,19})$/.test(atomic)
+      || typeof baseline !== "string" || !/^[1-9][0-9]{0,19}$/.test(baseline)
+      || overview.supply.calculation_version !== "actual-coinbase-minus-fees-v1") {
+    throw new Error("Invalid minted supply");
+  }
+  const amount = BigInt(atomic);
+  // Integer arithmetic preserves atomic precision. Only display rounding uses
+  // numbers; the denominator is a base-emission reference, not a hard cap.
+  const wholeCoins = amount / 100000000n;
+  const percentHundredths = (amount * 10000n + BigInt(baseline) / 2n) / BigInt(baseline);
+  if (wholeCoins > BigInt(Number.MAX_SAFE_INTEGER)
+      || percentHundredths > BigInt(Number.MAX_SAFE_INTEGER)) {
+    throw new Error("Supply display exceeds safe range");
+  }
+  return {
+    amount: new Intl.NumberFormat(locale, { notation: "compact", maximumFractionDigits: 2 }).format(Number(wholeCoins)),
+    percent: new Intl.NumberFormat(locale, { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(Number(percentHundredths) / 100)
+  };
+}
+
 async function loadNetworkStatus() {
   if (!statusRoot) return;
 
@@ -155,7 +198,7 @@ async function loadNetworkStatus() {
   const timeout = window.setTimeout(() => controller.abort(), timeoutMs);
 
   try {
-    const [identityResult, overviewResult, eposeResult] = await Promise.allSettled([
+    const [identityResult, overviewResult, eposeResult, rewardsResult] = await Promise.allSettled([
       fetch("https://explorer.qwertycoin.org/api/v1/identity", {
         signal: controller.signal
       }),
@@ -164,12 +207,35 @@ async function loadNetworkStatus() {
       }),
       fetch("https://explorer.qwertycoin.org/api/v1/epose", {
         signal: controller.signal
+      }),
+      fetch("https://explorer.qwertycoin.org/api/v1/epose/rewards", {
+        signal: controller.signal
       })
     ]);
 
     let hasNetwork = false;
     let networkSynchronized = false;
     let hasEpose = false;
+    let hasRewards = false;
+    let hasSupply = false;
+    let overview;
+    let epose;
+
+    if (overviewResult.status === "fulfilled" && overviewResult.value.ok) {
+      try {
+        overview = getOverviewData(await overviewResult.value.json());
+        const supply = getSupplyDisplay(overview);
+        setValue("minted-supply", supply.amount);
+        setValue("supply-share", interpolate(label("supplyShare", "{percent}% of base emission"), { percent: supply.percent }));
+        hasSupply = true;
+      } catch {
+        // A missing supply amount must not discard an otherwise verified height.
+      }
+    }
+    if (!hasSupply) {
+      setValue("minted-supply", emptyValue);
+      setValue("supply-share", label("unavailable", "currently unavailable"));
+    }
 
     if (identityResult.status === "fulfilled" && identityResult.value.ok) {
       try {
@@ -193,9 +259,8 @@ async function loadNetworkStatus() {
       }
     }
 
-    if (!hasNetwork && overviewResult.status === "fulfilled" && overviewResult.value.ok) {
+    if (!hasNetwork && overview) {
       try {
-        const overview = getOverviewData(await overviewResult.value.json());
         hasNetwork = true;
         networkSynchronized = overview.network.rpc_db_anchor_matches === true
           && overview.network.height === overview.block_count
@@ -222,7 +287,7 @@ async function loadNetworkStatus() {
 
     if (eposeResult.status === "fulfilled" && eposeResult.value.ok) {
       try {
-        const epose = getEposeData(await eposeResult.value.json());
+        epose = getEposeData(await eposeResult.value.json());
         hasEpose = true;
 
         setValue("epoch", String(epose.current_epoch));
@@ -236,6 +301,24 @@ async function loadNetworkStatus() {
       } catch {
         hasEpose = false;
       }
+    }
+
+    if (hasEpose && rewardsResult.status === "fulfilled" && rewardsResult.value.ok) {
+      try {
+        const rewards = getRewardData(await rewardsResult.value.json(), epose);
+        setValue("reward-qualified", String(rewards.qualified_count));
+        setValue("reward-period", interpolate(label("rewardPeriod", "Source epoch {source} → payout epoch {payout}"), {
+          source: rewards.epoch,
+          payout: Math.floor(rewards.height / Number(config.epochLengthBlocks))
+        }));
+        hasRewards = true;
+      } catch {
+        // Never substitute current-epoch qualification or retain an old count.
+      }
+    }
+    if (!hasRewards) {
+      setValue("reward-qualified", emptyValue);
+      setValue("reward-period", label("unavailable", "currently unavailable"));
     }
 
     if (!hasEpose) {
@@ -259,7 +342,7 @@ async function loadNetworkStatus() {
     setValue("updated-at", interpolate(label("updated", "updated {time}"), {
       time: new Date().toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" })
     }));
-    const complete = hasNetwork && networkSynchronized && hasEpose;
+    const complete = hasNetwork && networkSynchronized && hasEpose && hasRewards && hasSupply;
     statusRoot.dataset.state = complete ? "ready" : "partial";
     setStatusMessage(complete ? "" : label("partial", "partial data"));
   } catch (error) {
@@ -267,6 +350,10 @@ async function loadNetworkStatus() {
     setValue("epoch", emptyValue);
     setValue("service-nodes", emptyValue);
     setValue("qualified", emptyValue);
+    setValue("reward-qualified", emptyValue);
+    setValue("reward-period", label("unavailable", "currently unavailable"));
+    setValue("minted-supply", emptyValue);
+    setValue("supply-share", label("unavailable", "currently unavailable"));
     setValue("sync", label("unavailable", "currently unavailable"));
     setValue("updated-at", label("unavailable", "currently unavailable"));
     setValue("top-hash", emptyValue);
@@ -284,6 +371,8 @@ if (typeof window !== "undefined") {
     getEposeData,
     getIdentityData,
     getOverviewData,
+    getRewardData,
+    getSupplyDisplay,
     isValidHash,
     isValidBlockHeight,
     loadNetworkStatus

@@ -118,10 +118,11 @@ export function appStoreCallout(locale, t, placement) {
         </aside>${placement === "downloads" ? `<p class="app-store-credit"><small>${text(t.legal)}</small></p>` : ""}`;
 }
 
-function metricCard(metric, valueKey, loadingLabel) {
+function metricCard(metric, valueKey, loadingLabel, detailKey = "") {
   return `<div class="pulse-stat metric-help">
                   <span>${text(metric.shortLabel || metric.label)}</span>
-                  <strong data-status="${valueKey}">${text(loadingLabel)}</strong>
+                  <strong data-status="${valueKey}">${text(loadingLabel)}</strong>${detailKey ? `
+                  <small data-status="${detailKey}">${text(loadingLabel)}</small>` : ""}
                   <small>${text(metric.help)}</small>
                 </div>`;
 }
@@ -223,6 +224,15 @@ function exchangeCard(exchange, labels) {
                 <span>${text(labels.trade)}</span><span aria-hidden="true">↗</span>
               </a>
               <p class="exchange-note">${text(labels.external)} · ${text(exchange.domain)}</p>
+            </article>`;
+}
+
+function listingInvitation(labels) {
+  return `<article class="exchange-card">
+              <div class="exchange-card-head"><h3>${text(labels.invitation)}</h3></div>
+              <p>${text(labels.integration)}</p>
+              <a class="button primary exchange-trade-link" href="${text(network.exchangeIntegrationUrl)}" target="_blank" rel="noopener noreferrer">${text(labels.guide)} <span aria-hidden="true">↗</span></a>
+              <p class="exchange-note"><a href="${text(network.walletRpcSetupUrl)}">${text(labels.setup)}</a></p>
             </article>`;
 }
 
@@ -340,7 +350,8 @@ export function renderPage(localeCode, assets = defaultAssets) {
       epochLengthBlocks: network.epose.epochLengthBlocks,
       protocolVersion: network.epose.protocolVersion,
       genesisHash: network.genesisHash,
-      hardforkVersion: network.hardforkVersion
+      hardforkVersion: network.hardforkVersion,
+      emissionBaselineAtomic: network.emissionBaselineAtomic
     }
   };
 
@@ -435,8 +446,8 @@ export function renderPage(localeCode, assets = defaultAssets) {
           <div class="pulse-grid">
             ${metricCard(t.metrics.height, "height", t.metrics.loading)}
             ${metricCard(t.metrics.registered, "service-nodes", t.metrics.loading)}
-            ${metricCard(t.metrics.qualified, "qualified", t.metrics.loading)}
-            ${metricCard(t.metrics.epoch, "epoch", t.metrics.loading)}
+            ${metricCard(t.metrics.rewardQualified, "reward-qualified", t.metrics.loading, "reward-period")}
+            ${metricCard(t.metrics.mintedSupply, "minted-supply", t.metrics.loading, "supply-share")}
           </div>
           <div class="pulse-foot"><span data-status="nettype">mainnet</span><span data-status="sync">${text(t.metrics.syncLoading)}</span><span data-status="updated-at">${text(t.metrics.loading)}</span></div>
           <p class="network-status-message" data-status-message role="status" aria-live="polite" hidden></p>
@@ -556,7 +567,7 @@ ${t.specs.originNote ? `          <p class="spec-origin-note">${text(t.specs.ori
           <p>${text(t.exchanges.body)}</p>
         </div>
         <div class="exchange-grid">
-          ${exchanges.map((exchange) => exchangeCard(exchange, t.exchanges)).join("\n")}
+          ${exchanges.length ? exchanges.map((exchange) => exchangeCard(exchange, t.exchanges)).join("\n") : listingInvitation(t.exchanges)}
         </div>
       </div></section>
 

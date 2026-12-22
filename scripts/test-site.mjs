@@ -47,9 +47,9 @@ const requiredEnglish = [
   "Qwertycoin (QWC) is a privacy-focused cryptocurrency with open RandomX mining and EPoSe rewards for proven network services.",
   "Open Web Wallet",
   "Get QWC",
-  "Find an exchange that lists Qwertycoin.",
-  "QWC / USDT",
-  "TRADE QWC",
+  "QWC is open for exchange listings.",
+  "There are currently no active exchange listings.",
+  "Exchange integration guide",
   "QWC MAINNET LIVE",
   "RandomX PoW",
   "EPoSe",
@@ -66,7 +66,7 @@ const requiredEnglish = [
   "QWC source code",
   "Network activity",
   "Registered Service Nodes",
-  "Qualified Service Nodes",
+  "Reward-qualified nodes",
   "Does EPoSe replace mining?",
   "2019–2023",
   "Build with Qwertycoin.",
@@ -81,9 +81,9 @@ const requiredGerman = [
   "Privat bezahlen. Offen vernetzt.",
   "Qwertycoin (QWC) verbindet vertrauliche digitale Zahlungen mit offenem RandomX-Mining und Belohnungen für nachgewiesene Netzwerkdienste.",
   "Web Wallet öffnen",
-  "QWC kaufen",
-  "Hier kannst du Qwertycoin über eine gelistete Börse beziehen.",
-  "QWC handeln",
+  "QWC erhalten",
+  "Derzeit gibt es keine aktiven Börsenlistings.",
+  "Integrationsanleitung für Börsen",
   "QWC-MAINNET AKTIV",
   "Privat bezahlen mit QWC.",
   "Belohnungen für nachgewiesene Dienste",
@@ -94,7 +94,7 @@ const requiredGerman = [
   "Wallets und Quellcode",
   "Das Netzwerk im Blick",
   "Registrierte Service Nodes",
-  "Qualifizierte Service Nodes",
+  "Für Rewards qualifiziert",
   "Ersetzt EPoSE das Mining?",
   "2019–2023",
   "Entwickle Qwertycoin mit uns weiter."
@@ -138,22 +138,31 @@ for (const locale of localeConfig) {
   assertIncludes(notFound, `<span>${locale.nativeName}</span>`, `404 native language name ${locale.nativeName}`);
 }
 
-const exchangeUrl = "https://neoxa.exchange/trade/QWC_USDT";
+const exchangeUrl = "https://docs.qwertycoin.org/apis/integration-examples";
 const exchangeContract = [
   ['<a href="#exchanges">Get QWC</a>', index, "English navigation exchange link"],
-  ['<a href="#exchanges">QWC kaufen</a>', germanIndex, "German navigation exchange link"],
+  ['<a href="#exchanges">QWC erhalten</a>', germanIndex, "German navigation exchange link"],
   ['<a class="button secondary" href="#exchanges">Get QWC</a>', index, "English hero exchange link"],
-  ['<a class="button secondary" href="#exchanges">QWC kaufen</a>', germanIndex, "German hero exchange link"],
+  ['<a class="button secondary" href="#exchanges">QWC erhalten</a>', germanIndex, "German hero exchange link"],
   ['<section class="section exchange-section" id="exchanges">', index, "exchange section anchor"],
   ['<h2>GET QWC.</h2>', index, "English exchange heading"],
-  ['<h2>QWC kaufen.</h2>', germanIndex, "German exchange heading"],
-  ['<h3>Neoxa Exchange</h3>', index, "semantic exchange card heading"],
+  ['<h2>QWC erhalten.</h2>', germanIndex, "German exchange heading"],
+  ['<h3>List Qwertycoin</h3>', index, "semantic exchange card heading"],
   [`href="${exchangeUrl}" target="_blank" rel="noopener noreferrer"`, index, "safe direct exchange link"],
-  ['aria-label="Trade QWC on Neoxa Exchange, opens a new tab"', index, "English accessible exchange link name"],
-  ['aria-label="QWC auf Neoxa Exchange handeln, öffnet einen neuen Tab"', germanIndex, "German accessible exchange link name"]
+  ["Exchange integration guide", index, "English integration link"],
+  ["Integrationsanleitung für Börsen", germanIndex, "German integration link"]
 ];
 
 for (const [needle, html, label] of exchangeContract) assertIncludes(html, needle, label);
+for (const html of localePages.values()) {
+  if (/neoxa\.exchange|Neoxa Exchange/.test(html)) throw new Error("Closed exchange must not be advertised");
+  assertIncludes(html, `href="${exchangeUrl}"`, "Exchange integration guide in every locale");
+  const strip = html.match(/<section class="network-strip"[\s\S]*?<\/section>/)?.[0] || "";
+  for (const key of ["height", "service-nodes", "reward-qualified", "reward-period", "minted-supply", "supply-share"]) {
+    assertIncludes(strip, `data-status="${key}"`, `Headline metric ${key}`);
+  }
+  if (strip.includes('data-status="qualified"')) throw new Error("Current qualification must not be the headline reward count");
+}
 
 for (const locale of localeConfig) {
   const html = localePages.get(locale.code);

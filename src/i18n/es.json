@@ -46,9 +46,9 @@
       "help": "Nodos de Servicio con registro vigente."
     },
     "qualified": {
-      "label": "Nodos de servicio calificados",
-      "shortLabel": "Calificado",
-      "help": "Nodos de servicio elegibles para recompensas durante el período relevante cuando las estadísticas estén disponibles."
+      "label": "Calificación actual",
+      "shortLabel": "Calificación actual",
+      "help": "Calificación en la época en curso. El recuento puede empezar en cero; no es el conjunto finalizado para recompensas."
     },
     "epoch": {
       "label": "Época EPoSe",
@@ -69,8 +69,18 @@
     "unknown": "desconocido",
     "synchronized": "sincronizado",
     "syncPending": "sincronización pendiente",
-    "ratio": "{qualified} / {registered} calificado",
-    "noScript": "El estado en vivo necesita JavaScript. Aún puede abrir el explorador para obtener datos de red actuales."
+    "ratio": "Época actual: {qualified} / {registered} calificados",
+    "noScript": "El estado en vivo necesita JavaScript. Aún puede abrir el explorador para obtener datos de red actuales.",
+    "rewardQualified": {
+      "label": "Nodos aptos para recompensas",
+      "help": "Nodos de servicio calificados en la época de origen finalizada de las recompensas."
+    },
+    "rewardPeriod": "Época de origen {source} → época de pago {payout}",
+    "mintedSupply": {
+      "label": "QWC emitidos",
+      "help": "De 184,47 millones de QWC de emisión base. La emisión residual continúa después; no es un límite absoluto."
+    },
+    "supplyShare": "{percent}% de la emisión base"
   },
   "system": {
     "securityLabel": "Minería",
@@ -469,12 +479,16 @@
   "exchanges": {
     "eyebrow": "INTERCAMBIOS",
     "title": "OBTÉN QWC.",
-    "body": "Encuentre un intercambio que incluya Qwertycoin.",
+    "body": "QWC está abierto a cotizar en plataformas de intercambio. Actualmente no hay cotizaciones activas.",
     "listed": "LISTADO",
     "pairLabel": "PAR COMERCIAL",
     "trade": "COMERCIO QWC",
     "external": "Intercambio externo",
-    "linkLabel": "Cambie QWC por Neoxa Exchange, abre una nueva pestaña"
+    "linkLabel": "Negociar QWC, se abre en una pestaña nueva",
+    "invitation": "Incluir Qwertycoin",
+    "integration": "Las plataformas pueden integrar QWC en cualquier momento. Nuestras guías explican la configuración del monedero, los depósitos de clientes y los retiros.",
+    "guide": "Guía de integración para plataformas",
+    "setup": "Configuración del RPC del monedero"
   },
   "wallet": {
     "eyebrow": "Cartera",

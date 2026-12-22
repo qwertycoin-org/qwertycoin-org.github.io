@@ -28,5 +28,8 @@
     "admissionLeadingZeroBits": 18,
     "protocolVersion": 2
   },
-  "appStoreUrl": "https://apps.apple.com/app/qwertycoin/id6821097574"
+  "appStoreUrl": "https://apps.apple.com/app/qwertycoin/id6821097574",
+  "exchangeIntegrationUrl": "https://docs.qwertycoin.org/apis/integration-examples",
+  "walletRpcSetupUrl": "https://docs.qwertycoin.org/apis/wallet-rpc-setup",
+  "emissionBaselineAtomic": "18446744073709551"
 }

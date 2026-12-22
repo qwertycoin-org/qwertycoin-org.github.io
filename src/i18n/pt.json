@@ -46,9 +46,9 @@
       "help": "Nós de serviço com registo válido."
     },
     "qualified": {
-      "label": "Nós de serviço qualificados",
-      "shortLabel": "Qualificado",
-      "help": "Nós de serviço elegíveis para recompensa para o período relevante quando as estatísticas estiverem disponíveis."
+      "label": "Qualificação atual",
+      "shortLabel": "Qualificação atual",
+      "help": "Qualificação na época em andamento. A contagem pode começar em zero; não é o conjunto finalizado para recompensas."
     },
     "epoch": {
       "label": "Época EPoSe",
@@ -69,8 +69,18 @@
     "unknown": "desconhecido",
     "synchronized": "sincronizado",
     "syncPending": "sincronização pendente",
-    "ratio": "{qualified}/{registered} qualificado",
-    "noScript": "O estado ativo necessita de JavaScript. Pode ainda abrir o explorador para obter os dados atuais da rede."
+    "ratio": "Época atual: {qualified} / {registered} qualificados",
+    "noScript": "O estado ativo necessita de JavaScript. Pode ainda abrir o explorador para obter os dados atuais da rede.",
+    "rewardQualified": {
+      "label": "Nós qualificados para recompensas",
+      "help": "Nós de serviço qualificados na época de origem finalizada das recompensas."
+    },
+    "rewardPeriod": "Época de origem {source} → época de pagamento {payout}",
+    "mintedSupply": {
+      "label": "QWC emitidos",
+      "help": "De 184,47 milhões de QWC de emissão base. A emissão residual continua depois; não é um limite absoluto."
+    },
+    "supplyShare": "{percent}% da emissão base"
   },
   "system": {
     "securityLabel": "Mineração",
@@ -469,12 +479,16 @@
   "exchanges": {
     "eyebrow": "TROCAS",
     "title": "OBTENHA QWC.",
-    "body": "Encontre uma exchange que liste Qwertycoin.",
+    "body": "QWC está aberto a listagens em corretoras. Atualmente não há listagens ativas.",
     "listed": "LISTADO",
     "pairLabel": "PAR DE NEGOCIAÇÃO",
     "trade": "NEGOCIAR QWC",
     "external": "Troca externa",
-    "linkLabel": "Negociar QWC em Neoxa Exchange, abre um novo separador"
+    "linkLabel": "Negociar QWC, abre em nova aba",
+    "invitation": "Liste Qwertycoin",
+    "integration": "As corretoras podem integrar QWC a qualquer momento. Nossos guias explicam a configuração da carteira, depósitos de clientes e saques.",
+    "guide": "Guia de integração para corretoras",
+    "setup": "Configuração do RPC da carteira"
   },
   "wallet": {
     "eyebrow": "Carteira",
