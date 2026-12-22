@@ -46,9 +46,9 @@
       "help": "有効な登録のあるサービスノード。"
     },
     "qualified": {
-      "label": "認定サービスノード",
-      "shortLabel": "資格のある",
-      "help": "統計が利用可能な関連期間の特典対象サービスノード。"
+      "label": "現在の資格状況",
+      "shortLabel": "現在の資格状況",
+      "help": "進行中のエポックの資格状況です。ゼロから始まる場合があり、確定済みの報酬対象集合とは異なります。"
     },
     "epoch": {
       "label": "EPoSeエポック",
@@ -69,8 +69,18 @@
     "unknown": "不明",
     "synchronized": "同期した",
     "syncPending": "同期保留中",
-    "ratio": "{qualified} / {registered} 認定",
-    "noScript": "ライブステータスにはJavaScriptが必要です。エクスプローラーを開いて現在のネットワーク データを確認することもできます。"
+    "ratio": "現在のエポック：{qualified} / {registered} が資格取得",
+    "noScript": "ライブステータスにはJavaScriptが必要です。エクスプローラーを開いて現在のネットワーク データを確認することもできます。",
+    "rewardQualified": {
+      "label": "報酬資格のあるノード",
+      "help": "確定済みの報酬ソースエポックで資格を得たサービスノード。"
+    },
+    "rewardPeriod": "ソースエポック {source} → 支払エポック {payout}",
+    "mintedSupply": {
+      "label": "発行済み QWC",
+      "help": "基礎発行量約1億8447万 QWC に対する割合。その後もテール発行が続くため、厳密な上限ではありません。"
+    },
+    "supplyShare": "基礎発行量の {percent}%"
   },
   "system": {
     "securityLabel": "マイニング",
@@ -469,12 +479,16 @@
   "exchanges": {
     "eyebrow": "交換",
     "title": "QWCを入手。",
-    "body": "Qwertycoin をリストしている取引所を見つけます。",
+    "body": "QWC は取引所への上場を歓迎します。現在、有効な取引所上場はありません。",
     "listed": "上場済み",
     "pairLabel": "取引ペア",
     "trade": "トレード QWC",
     "external": "外部交換",
-    "linkLabel": "QWC を Neoxa Exchange で取引すると、新しいタブが開きます"
+    "linkLabel": "QWC を取引、新しいタブで開く",
+    "invitation": "Qwertycoin を上場する",
+    "integration": "取引所はいつでも QWC を統合できます。ウォレット設定、顧客の入金、出金についてはガイドをご覧ください。",
+    "guide": "取引所向け統合ガイド",
+    "setup": "ウォレット RPC の設定"
   },
   "wallet": {
     "eyebrow": "ウォレット",

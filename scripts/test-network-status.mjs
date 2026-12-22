@@ -4,6 +4,7 @@ import vm from "node:vm";
 const script = await readFile(new URL("../js/network-status.js", import.meta.url), "utf8");
 const identityUrl = "https://explorer.qwertycoin.org/api/v1/identity";
 const overviewUrl = "https://explorer.qwertycoin.org/api/v1/overview";
+const rewardsUrl = "https://explorer.qwertycoin.org/api/v1/epose/rewards";
 const eposeUrl = "https://explorer.qwertycoin.org/api/v1/epose";
 const genesisHash = "4f95857586e2c66063c277370eda99cd75897d773af09f0c3cd1e22f7e87db39";
 const labels = {
@@ -51,6 +52,8 @@ const validOverview = {
       rpc_db_anchor_matches: true
     },
     supply: {
+      calculation_version: "actual-coinbase-minus-fees-v1",
+      minted_supply_atomic: "2299566297378765",
       availability: "current",
       complete: true,
       genesis_hash: genesisHash,
@@ -86,6 +89,22 @@ const validEpose = {
   }
 };
 
+const validRewards = {
+  status: "success",
+  data: {
+    protocol_version: 2,
+    height: 1505,
+    epoch: 1,
+    qualified_count: 7,
+    availability: "unsupported",
+    preview_available: false,
+    snapshot_block_count: 1505,
+    snapshot_tip_height: 1504,
+    snapshot_tip_hash: "b".repeat(64),
+    snapshot_consistency: "anchored"
+  }
+};
+
 function createElement(textContent = "") {
   return {
     textContent,
@@ -109,7 +128,8 @@ function createHarness(fetchImpl) {
       epochLengthBlocks: 720,
       protocolVersion: 2,
       genesisHash,
-      hardforkVersion: 17
+      hardforkVersion: 17,
+      emissionBaselineAtomic: "18446744073709551"
     }
   }));
 
@@ -174,18 +194,19 @@ function response(payload, ok = true) {
   };
 }
 
-function routeFetch(identityResponse, overviewResponse, eposeResponse, requests = []) {
+function routeFetch(identityResponse, overviewResponse, eposeResponse, requests = [], rewardsResponse = response(validRewards)) {
   return async (url, options) => {
     requests.push({ url, options });
     if (url === identityUrl) return identityResponse;
     if (url === overviewUrl) return overviewResponse;
+    if (url === rewardsUrl) return rewardsResponse;
     if (url === eposeUrl) return eposeResponse;
     throw new Error(`Unexpected URL: ${url}`);
   };
 }
 
-async function runScenario(identityResponse, overviewResponse, eposeResponse, requests = []) {
-  const harness = createHarness(routeFetch(identityResponse, overviewResponse, eposeResponse, requests));
+async function runScenario(identityResponse, overviewResponse, eposeResponse, requests = [], rewardsResponse = response(validRewards)) {
+  const harness = createHarness(routeFetch(identityResponse, overviewResponse, eposeResponse, requests, rewardsResponse));
   await harness.api.loadNetworkStatus();
   return harness;
 }
@@ -224,10 +245,11 @@ const valid = await runScenario(
   requests
 );
 
-if (requests.length !== 3
+if (requests.length !== 4
     || requests[0].url !== identityUrl
     || requests[1].url !== overviewUrl
     || requests[2].url !== eposeUrl
+    || requests[3].url !== rewardsUrl
     || requests.some(({ options }) => options?.method === "POST" || options?.body)) {
   throw new Error("Network status must use all public read-only status APIs");
 }
@@ -435,4 +457,89 @@ if (unavailable.value("updated-at") !== labels.unavailable
   throw new Error("Unavailable endpoints should render a localized error state");
 }
 
-console.log("QWC network status checks passed");
+// Finalized reward qualification is independent of ongoing qualification.
+if (valid.value("reward-qualified") !== "7"
+    || valid.value("reward-period") !== "Source epoch 1 → payout epoch 2"
+    || !valid.value("supply-share").startsWith("12,47%")
+    || valid.value("minted-supply").replace(/\s/g, " ") !== "23 Mio.") {
+  throw new Error("Finalized rewards and localized supply must render from verified data");
+}
+if (zeroQualified.value("reward-qualified") !== "7") {
+  throw new Error("An ongoing epoch starting at zero must not erase finalized reward qualification");
+}
+
+function withRewards(changes) {
+  return { ...validRewards, data: { ...validRewards.data, ...changes } };
+}
+for (const count of [0, 17]) {
+  const h = await runScenario(response(validIdentity), response(validOverview), response(validEpose), [], response(withRewards({ qualified_count: count })));
+  if (h.value("reward-qualified") !== String(count)) throw new Error("Real zero and source counts above current registration must remain valid");
+}
+
+for (const [name, rewardsResponse] of [
+  ["http-error", response({}, false)],
+  ["missing-data", response({ status: "success" })],
+  ["error-status", response({ ...validRewards, status: "error" })],
+  ["unanchored", response(withRewards({ snapshot_consistency: "unanchored" }))],
+  ["wrong-protocol", response(withRewards({ protocol_version: 3 }))],
+  ["wrong-count-type", response(withRewards({ qualified_count: "7" }))],
+  ["negative-count", response(withRewards({ qualified_count: -1 }))],
+  ["unsafe-count", response(withRewards({ qualified_count: Number.MAX_SAFE_INTEGER + 1 }))],
+  ["wrong-source", response(withRewards({ epoch: 2 }))],
+  ["wrong-height", response(withRewards({ height: 1504 }))],
+  ["different-tip-height", response(withRewards({ snapshot_tip_height: 1503 }))],
+  ["different-block-count", response(withRewards({ snapshot_block_count: 1504 }))],
+  ["different-fork", response(withRewards({ snapshot_tip_hash: "f".repeat(64) }))],
+  ["timeout", Promise.reject(new DOMException("Aborted", "AbortError"))]
+]) {
+  const h = await runScenario(response(validIdentity), response(validOverview), response(validEpose), [], rewardsResponse);
+  if (h.value("reward-qualified") !== "—" || h.value("reward-period") !== labels.unavailable
+      || h.value("qualified") !== "6" || h.value("height") !== "1505"
+      || h.statusRoot.dataset.state !== "partial") {
+    throw new Error(`${name}: reward failures must not fabricate qualification or erase independent data`);
+  }
+}
+
+// The preview targets the next block: at the boundary it uses the newly closed epoch.
+const boundary = await runScenario(response(validIdentity), response(validOverview), response(withEpose({
+  snapshot_tip_height: 2159, snapshot_block_count: 2160,
+  observer_tip_height: 2159, observer_block_count: 2160
+})), [], response(withRewards({
+  height: 2160, epoch: 2, snapshot_tip_height: 2159, snapshot_block_count: 2160
+})));
+if (boundary.value("reward-period") !== "Source epoch 2 → payout epoch 3") {
+  throw new Error("Reward source must follow the next-block payout epoch at the boundary");
+}
+
+for (const changes of [
+  { minted_supply_atomic: undefined }, { minted_supply_atomic: 2299566297378765 },
+  { minted_supply_atomic: "-1" }, { minted_supply_atomic: "1.5" },
+  { minted_supply_atomic: "1e8" }, { minted_supply_atomic: "1".repeat(21) },
+  { calculation_version: "unverified" }, { availability: "stale" },
+  { complete: false }, { genesis_hash: "f".repeat(64) }
+]) {
+  const h = await runScenario(response(validIdentity), response(withOverviewSupply(changes)), response(validEpose));
+  if (h.value("minted-supply") !== "—" || h.value("supply-share") !== labels.unavailable
+      || h.value("height") !== "1505" || h.value("reward-qualified") !== "7"
+      || h.statusRoot.dataset.state !== "partial") {
+    throw new Error("Invalid or stale supply must not be shown, but independent metrics must remain");
+  }
+}
+for (const [atomic, percent] of [["0", "0,00%"], ["18446744073709551", "100,00%"], ["20291418481080506", "110,00%"]]) {
+  const h = await runScenario(response(validIdentity), response(withOverviewSupply({ minted_supply_atomic: atomic })), response(validEpose));
+  if (!h.value("supply-share").startsWith(percent)) throw new Error("Base-emission share must use exact integer arithmetic without a 100% hard cap");
+}
+
+let goodRefresh = true;
+const refreshing = createHarness((url, options) => routeFetch(
+  response(validIdentity), response(goodRefresh ? validOverview : withOverviewSupply({ availability: "stale" })),
+  response(validEpose), [], response(goodRefresh ? validRewards : withRewards({ epoch: 0 }))
+)(url, options));
+await refreshing.api.loadNetworkStatus();
+goodRefresh = false;
+await refreshing.api.loadNetworkStatus();
+if (refreshing.value("reward-qualified") !== "—" || refreshing.value("minted-supply") !== "—") {
+  throw new Error("A failed refresh must clear prior reward and supply values");
+}
+
+console.log("QWC network status checks passed (including reward-source rollover and exact supply)");

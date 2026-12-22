@@ -46,9 +46,9 @@
       "help": "具有有效注册的服务节点。"
     },
     "qualified": {
-      "label": "合格服务节点",
-      "shortLabel": "合格",
-      "help": "在有统计数据的相关时期内，符合奖励资格的服务节点。"
+      "label": "本周期资格",
+      "shortLabel": "本周期资格",
+      "help": "当前周期的资格数量可能从零开始；它不是已最终确定的奖励资格集合。"
     },
     "epoch": {
       "label": "EPoSe纪元",
@@ -69,8 +69,18 @@
     "unknown": "未知",
     "synchronized": "同步的",
     "syncPending": "同步待处理",
-    "ratio": "{qualified} / {registered} 合格",
-    "noScript": "实时状态需要 JavaScript。您仍然可以打开资源管理器以获取当前网络数据。"
+    "ratio": "当前周期：{qualified} / {registered} 已取得资格",
+    "noScript": "实时状态需要 JavaScript。您仍然可以打开资源管理器以获取当前网络数据。",
+    "rewardQualified": {
+      "label": "具备奖励资格的节点",
+      "help": "在已最终确定的奖励来源周期中取得资格的服务节点。"
+    },
+    "rewardPeriod": "来源周期 {source} → 支付周期 {payout}",
+    "mintedSupply": {
+      "label": "已发行 QWC",
+      "help": "相对于 1.8447 亿 QWC 基础发行量。之后尾部发行继续，因此并非硬性上限。"
+    },
+    "supplyShare": "基础发行量的 {percent}%"
   },
   "system": {
     "securityLabel": "挖矿",
@@ -469,12 +479,16 @@
   "exchanges": {
     "eyebrow": "交流",
     "title": "获取 QWC。",
-    "body": "查找列出 Qwertycoin 的交易所。",
+    "body": "QWC 欢迎交易所上线。目前没有活跃的交易所上线。",
     "listed": "上市",
     "pairLabel": "交易对",
     "trade": "贸易QWC",
     "external": "对外交流",
-    "linkLabel": "在 Neoxa Exchange 上交易 QWC，打开一个新选项卡"
+    "linkLabel": "交易 QWC，在新标签页中打开",
+    "invitation": "上线 Qwertycoin",
+    "integration": "交易所可随时集成 QWC。请参阅钱包设置、用户充值和提现指南。",
+    "guide": "交易所集成指南",
+    "setup": "钱包 RPC 设置"
   },
   "wallet": {
     "eyebrow": "钱包",

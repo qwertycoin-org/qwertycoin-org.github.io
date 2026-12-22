@@ -46,9 +46,9 @@
       "help": "Serviceknooppunten met geldige registratie."
     },
     "qualified": {
-      "label": "Gekwalificeerde servicenodes",
-      "shortLabel": "Gekwalificeerd",
-      "help": "Voor beloningen in aanmerking komende servicenodes voor de relevante periode waarin statistieken beschikbaar zijn."
+      "label": "Huidige kwalificatie",
+      "shortLabel": "Huidige kwalificatie",
+      "help": "Kwalificatie in het lopende tijdvak. Dit aantal kan op nul beginnen; het is niet de definitieve beloningsgroep."
     },
     "epoch": {
       "label": "EPoSe-tijdperk",
@@ -69,8 +69,18 @@
     "unknown": "onbekend",
     "synchronized": "gesynchroniseerd",
     "syncPending": "synchronisatie in behandeling",
-    "ratio": "{qualified} / {registered} gekwalificeerd",
-    "noScript": "Livestatus heeft JavaScript nodig. U kunt nog steeds de verkenner openen voor actuele netwerkgegevens."
+    "ratio": "Lopend tijdvak: {qualified} / {registered} gekwalificeerd",
+    "noScript": "Livestatus heeft JavaScript nodig. U kunt nog steeds de verkenner openen voor actuele netwerkgegevens.",
+    "rewardQualified": {
+      "label": "Voor beloningen gekwalificeerd",
+      "help": "Servicenodes met definitieve kwalificatie uit het brontijdvak voor beloningen."
+    },
+    "rewardPeriod": "Brontijdvak {source} → uitbetalingstijdvak {payout}",
+    "mintedSupply": {
+      "label": "Uitgegeven QWC",
+      "help": "Van 184,47 miljoen QWC basisuitgifte. Daarna gaat de staartemissie door; dit is geen harde limiet."
+    },
+    "supplyShare": "{percent}% van de basisuitgifte"
   },
   "system": {
     "securityLabel": "Mining",
@@ -469,12 +479,16 @@
   "exchanges": {
     "eyebrow": "UITWISSELINGEN",
     "title": "KRIJG QWC.",
-    "body": "Zoek een beurs die Qwertycoin vermeldt.",
+    "body": "QWC staat open voor beursnoteringen. Er zijn momenteel geen actieve beursnoteringen.",
     "listed": "VERMELD",
     "pairLabel": "HANDELS PAAR",
     "trade": "HANDEL QWC",
     "external": "Externe uitwisseling",
-    "linkLabel": "Handel in QWC op Neoxa Exchange, er wordt een nieuw tabblad geopend"
+    "linkLabel": "Handel in QWC, opent een nieuw tabblad",
+    "invitation": "Noteer Qwertycoin",
+    "integration": "Beurzen kunnen QWC op elk moment integreren. Onze handleidingen beschrijven walletconfiguratie, klantstortingen en opnames.",
+    "guide": "Integratiehandleiding voor beurzen",
+    "setup": "Wallet-RPC instellen"
   },
   "wallet": {
     "eyebrow": "Wallet",

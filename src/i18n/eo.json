@@ -46,9 +46,9 @@
       "help": "Servaj Nodoj kun valida registriĝo."
     },
     "qualified": {
-      "label": "Kvalifikitaj Servaj Nodoj",
-      "shortLabel": "Kvalifikita",
-      "help": "Rekompenc-elekteblaj Servaj Nodoj por la koncerna periodo kiam statistikoj disponeblas."
+      "label": "Nuna kvalifikiĝo",
+      "shortLabel": "Nuna kvalifikiĝo",
+      "help": "Kvalifikiĝo en la nuna epoko. La nombro povas komenciĝi je nul; ĝi ne estas la finfiksita rekompenca aro."
     },
     "epoch": {
       "label": "EPoSe epoko",
@@ -69,8 +69,18 @@
     "unknown": "nekonata",
     "synchronized": "sinkronigita",
     "syncPending": "sinkronigo pritraktata",
-    "ratio": "{qualified} / {registered} kvalifikiĝis",
-    "noScript": "Viva stato bezonas JavaScript. Vi ankoraŭ povas malfermi la esplorilon por aktualaj retaj datumoj."
+    "ratio": "Nuna epoko: {qualified} / {registered} kvalifikitaj",
+    "noScript": "Viva stato bezonas JavaScript. Vi ankoraŭ povas malfermi la esplorilon por aktualaj retaj datumoj.",
+    "rewardQualified": {
+      "label": "Kvalifikitaj por rekompencoj",
+      "help": "Servnodoj kun finfiksita kvalifikiĝo en la rekompenca fonta epoko."
+    },
+    "rewardPeriod": "Fonta epoko {source} → paga epoko {payout}",
+    "mintedSupply": {
+      "label": "Eldonitaj QWC",
+      "help": "El baza eldono de 184,47 milionoj da QWC. Poste daŭras vosta eldono; tio ne estas absoluta limo."
+    },
+    "supplyShare": "{percent}% de la baza eldono"
   },
   "system": {
     "securityLabel": "Minado",
@@ -469,12 +479,16 @@
   "exchanges": {
     "eyebrow": "Interŝanĝoj",
     "title": "AKIU QWC.",
-    "body": "Trovu interŝanĝon, kiu listigas Qwertycoin.",
+    "body": "QWC bonvenigas listigon ĉe borsoj. Nuntempe ne ekzistas aktivaj borsaj listigoj.",
     "listed": "LISTIGITA",
     "pairLabel": "KOMERCA PARO",
     "trade": "KOMERCO QWC",
     "external": "Ekstera interŝanĝo",
-    "linkLabel": "Komercu QWC sur Neoxa Exchange, malfermas novan langeton"
+    "linkLabel": "Komercu QWC, malfermas novan langeton",
+    "invitation": "Listigu Qwertycoin",
+    "integration": "Borsoj povas integri QWC iam ajn. Niaj gvidiloj klarigas monujan agordon, klientajn deponojn kaj elpagojn.",
+    "guide": "Gvidilo pri borsa integrado",
+    "setup": "Agordo de monuja RPC"
   },
   "wallet": {
     "eyebrow": "Monujo",

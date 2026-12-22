@@ -46,9 +46,9 @@
       "help": "Service Nodes with valid registration."
     },
     "qualified": {
-      "label": "Qualified Service Nodes",
-      "shortLabel": "Qualified",
-      "help": "Reward-eligible Service Nodes for the relevant period when statistics are available."
+      "label": "Current qualification",
+      "shortLabel": "Current qualification",
+      "help": "Qualification in the ongoing epoch. This count can start at zero; it is not the finalized reward set."
     },
     "epoch": {
       "label": "EPoSe epoch",
@@ -69,8 +69,18 @@
     "unknown": "unknown",
     "synchronized": "synchronized",
     "syncPending": "sync pending",
-    "ratio": "{qualified} / {registered} qualified",
-    "noScript": "Live status needs JavaScript. You can still open the explorer for current network data."
+    "ratio": "Current epoch: {qualified} / {registered} qualified",
+    "noScript": "Live status needs JavaScript. You can still open the explorer for current network data.",
+    "rewardQualified": {
+      "label": "Reward-qualified nodes",
+      "help": "Service Nodes qualified in the finalized reward-source epoch."
+    },
+    "rewardPeriod": "Source epoch {source} → payout epoch {payout}",
+    "mintedSupply": {
+      "label": "QWC emitted",
+      "help": "Of 184.47 million QWC base emission. Tail emission continues afterward; this is not a hard cap."
+    },
+    "supplyShare": "{percent}% of base emission"
   },
   "system": {
     "securityLabel": "Mining",
@@ -469,12 +479,16 @@
   "exchanges": {
     "eyebrow": "EXCHANGES",
     "title": "GET QWC.",
-    "body": "Find an exchange that lists Qwertycoin.",
+    "body": "QWC is open for exchange listings. There are currently no active exchange listings.",
     "listed": "LISTED",
     "pairLabel": "TRADING PAIR",
     "trade": "TRADE QWC",
     "external": "External exchange",
-    "linkLabel": "Trade QWC on Neoxa Exchange, opens a new tab"
+    "linkLabel": "Trade QWC, opens a new tab",
+    "invitation": "List Qwertycoin",
+    "integration": "Exchange operators can integrate QWC at any time. Start with our guides to wallet setup, customer deposits and withdrawals.",
+    "guide": "Exchange integration guide",
+    "setup": "Wallet RPC setup"
   },
   "wallet": {
     "eyebrow": "Wallet",
